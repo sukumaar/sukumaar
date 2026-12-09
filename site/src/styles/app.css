@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+  --page: #fafbfc;
+  --ink: #20232b;
+  --subtle: #414854;
+  --line: #dce0e6;
+  --frame: #929aa7;
+  --surface: #f0f2f5;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-heading: 1.25rem;
+  --radius-control: 0.5rem;
+  --radius-pill: 2rem;
+  --control-size: 2.75rem;
+  --page-width: 60rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  background: var(--page);
+  color: var(--ink);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --page: #111318;
+  --ink: #edf0f5;
+  --subtle: #c6ccd6;
+  --line: #323740;
+  --frame: #737e90;
+  --surface: #1d2129;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: 0.25em; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+a:active { color: var(--subtle); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+p, h1, h2, h3 { margin: 0; }
+p { color: var(--subtle); }
+h1, h2, h3 { line-height: 1.3; }
+h1 { font-size: clamp(1.9rem, 6vw, 2.5rem); letter-spacing: -0.04em; }
+h2 { font-size: var(--text-heading); font-weight: 650; }
+h3 { font-size: var(--text-body); font-weight: 650; }
+
+.resume { width: calc(100% - var(--space-4)); max-width: var(--page-width); margin: var(--space-4) auto; padding: var(--space-6) var(--space-4); border: 1px solid var(--frame); }
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-8); }
+.brand { font-size: var(--text-heading); font-weight: 700; letter-spacing: -0.03em; }
+.site-header a { text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+nav { display: flex; align-items: center; gap: var(--space-6); }
+button { display: grid; place-items: center; background: transparent; color: inherit; border: 1px solid var(--line); border-radius: var(--radius-control); min-width: var(--control-size); min-height: var(--control-size); cursor: pointer; }
+button:hover, button:active { background: var(--surface); }
+button:active { border-color: var(--subtle); }
+button svg { width: var(--space-5); height: var(--space-5); }
+.moon-icon, .dark .sun-icon { display: none; }
+.dark .moon-icon { display: block; }
+.intro { text-align: center; padding-bottom: var(--space-4); }
+.intro p { margin-top: var(--space-3); text-wrap: balance; }
+.sections { display: flex; flex-direction: column; gap: var(--space-8); }
+.resume-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); scroll-margin-top: var(--space-8); }
+.section-content { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.skill-group { display: flex; flex-direction: column; gap: var(--space-2); }
+.skills { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.skills li { padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--text-small); overflow-wrap: anywhere; }
+.systems { margin: 0; padding-left: var(--space-5); color: var(--subtle); }
+.systems li + li { margin-top: var(--space-3); }
+.oss-entry { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.oss-entry h3 a { text-decoration: none; }
+.oss-entry h3 a:hover { text-decoration: underline; }
+.oss-detail { color: var(--subtle); font-size: var(--text-small); }
+footer { margin-top: var(--space-12); padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: var(--text-small); }
+.skip-link { position: absolute; transform: translateY(-200%); left: var(--space-4); padding: var(--space-3); background: var(--page); z-index: 1; }
+.skip-link:focus { top: var(--space-4); transform: none; }
+
+@media (min-width: 47rem) {
+  .resume { padding-inline: var(--space-10); }
+  .sections { gap: var(--space-10); }
+  .site-header { margin-bottom: var(--space-10); }
+}
+
+@media print {
+  .resume { width: 100%; margin: 0; border: none; }
+}

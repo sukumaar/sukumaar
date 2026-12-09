@@ -1,0 +1,67 @@
+---
+import PageLayout from '../layouts/BaseLayout.astro'
+import Section from '../components/Section.astro'
+
+import { stack } from '../skills'
+
+---
+
+<PageLayout>
+  <div class='sections'>
+    <section class='intro' aria-labelledby='intro'>
+      <h1 id='intro'>Hey, I'm Sukumaar.</h1>
+      <p>Software engineer · systems · distributed computing</p>
+    </section>
+
+    <Section title='About' id='about'>
+      <p>
+        Hey, I'm Sukumaar. I've been coding for about 15 years, including around 12 years
+        professionally as a software engineer. I'm interested in systems programming,
+        distributed and parallel computing, high-performance backends, and cloud-native
+        infrastructure. I work in Scala, Python, and Go across the Hadoop and Spark ecosystems.
+      </p>
+      <p>
+        I've built performance-critical, highly scalable backend applications and distributed
+        systems, and worked on cloud infrastructure across AWS, GCP, and Azure. My experience
+        also includes streaming and batch data platforms, ETL pipelines, warehouse modernization,
+        and data migration. I contribute to open-source projects, including the Terraform AWS Provider.
+      </p>
+    </Section>
+
+    <Section title='Skills' id='skills'>
+      {stack.map(({ title, skills }) => (
+        <div class='skill-group'>
+          <h3>{title}</h3>
+          <ul class='skills' aria-label={title}>
+            {skills.map((skill) => (
+              <li>{skill}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Section>
+
+    <Section title="Systems I've worked on" id='systems'>
+      <ul class='systems'>
+        <li>Performance-critical, highly scalable backend applications built for high availability.</li>
+        <li>Distributed data systems: Spark and Kafka streaming, batch and real-time processing, warehouse modernization, migration, and data quality.</li>
+        <li>Cloud and infrastructure: AWS, GCP, and Azure automation, Terraform/OpenTofu, Docker/Kubernetes, CI/CD, and GitOps.</li>
+      </ul>
+    </Section>
+
+    <Section title='OSS contributions' id='oss-contributions'>
+      <div class='oss-entry'>
+        <h3>
+          <a href='https://github.com/hashicorp/terraform-provider-aws'>HashiCorp · Terraform AWS Provider</a>
+        </h3>
+        <a href='https://github.com/hashicorp/terraform-provider-aws/pulls?q=is%3Apr+is%3Amerged+author%3Asukumaar' class='oss-detail'>Merged contributions</a>
+      </div>
+    </Section>
+
+    <Section title='OSS projects' id='oss-projects'>
+      <div class='oss-entry'>
+        <h3><a href='https://yapp.sukumaar.com/'>YAPP</a></h3>
+      </div>
+    </Section>
+  </div>
+</PageLayout>

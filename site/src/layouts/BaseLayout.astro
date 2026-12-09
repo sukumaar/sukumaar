@@ -1,0 +1,75 @@
+---
+import '../styles/app.css'
+import Header from '../components/layout/Header.astro'
+import { stack } from '../skills'
+
+const title = 'Sukumaar | Software Engineer · Distributed Systems & Go (Golang)'
+const description = 'Software engineer with around 12 years of professional experience in distributed systems, Scala, Python, Go (Golang), cloud infrastructure, and open source.'
+const canonical = new URL('/', Astro.site).href
+const personId = `${canonical}#person`
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonical}#profile`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'en',
+      mainEntity: { '@id': personId }
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Sukumaar',
+      url: canonical,
+      jobTitle: 'Software engineer',
+      description,
+      sameAs: ['https://github.com/sukumaar'],
+      knowsAbout: stack.flatMap(({ skills }) => skills)
+    }
+  ]
+}
+---
+
+<!doctype html>
+<html lang='en'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='generator' content={Astro.generator} />
+    <title>{title}</title>
+    <meta name='description' content={description} />
+    <meta name='author' content='Sukumaar' />
+    <link rel='canonical' href={canonical} />
+    <link rel='sitemap' href='/sitemap.xml' type='application/xml' />
+    <link rel='alternate' href='/llms.txt' type='text/plain' title='Plain-text profile for AI readers' />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:url' content={canonical} />
+    <meta property='og:site_name' content='Sukumaar' />
+    <meta property='og:locale' content='en_US' />
+    <meta property='og:type' content='website' />
+    <meta name='twitter:card' content='summary' />
+    <meta name='twitter:title' content={title} />
+    <meta name='twitter:description' content={description} />
+    <script type='application/ld+json' set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+    <meta name='color-scheme' content='light dark' />
+    <script is:inline>
+      let theme
+      try { theme = localStorage.getItem('theme') } catch {}
+      document.documentElement.classList.toggle('dark', theme === 'dark')
+    </script>
+  </head>
+  <body>
+    <a href='#content' class='skip-link'>Skip to content</a>
+    <div class='resume'>
+      <Header />
+      <main id='content'><slot /></main>
+      <footer>
+        <p>© {new Date().getFullYear()} Sukumaar</p>
+      </footer>
+    </div>
+  </body>
+</html>

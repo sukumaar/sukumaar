@@ -1,0 +1,26 @@
+<header class='site-header'>
+  <a href='#' class='brand' aria-label='Sukumaar home'>sukumaar</a>
+  <nav aria-label='Main navigation'>
+    <a href='https://github.com/sukumaar'>GitHub</a>
+    <button id='theme-toggle' type='button' aria-label='Toggle dark mode' aria-pressed='false'>
+      <svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' class='sun-icon'>
+        <circle cx='12' cy='12' r='4' /><path d='M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5' />
+      </svg>
+      <svg aria-hidden='true' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' class='moon-icon'>
+        <path d='M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z' />
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<script>
+  const button = document.getElementById('theme-toggle')
+  const root = document.documentElement
+  const updateButton = () => button?.setAttribute('aria-pressed', String(root.classList.contains('dark')))
+  updateButton()
+  button?.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark')
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch {}
+    updateButton()
+  })
+</script>
